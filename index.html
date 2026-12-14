@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fearless Draft Room — Cloud9 × JetBrains</title>
+<style>:root{--bg:#071018;--card:#0e1b29;--line:#1e3a52;--tx:#eaf6ff;--mut:#93b4cc;--acc:#00c2ff;--ok:#2ee6a8;--warn:#ffb454;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;background:var(--bg);color:var(--tx)}header,main{max-width:1120px;margin:auto;padding:20px}
+h1{font-size:2.3rem;margin:.2em 0}.sub{color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.big{font-size:1.9rem;font-weight:800}
+button,select{background:#12283d;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}button:hover{border-color:var(--acc)}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:2px 10px}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.champ{display:inline-block;margin:3px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer;background:#0a1622}
+.champ:hover{border-color:var(--acc)}.used{opacity:.32;text-decoration:line-through;pointer-events:none}.banned{border-color:var(--bad);color:var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}</style></head><body>
+<header><span class="tag">Category 2 · LoL Macro Scouting &amp; Draft Management</span>
+<h1>♟️ Fearless Draft Room</h1>
+<p class="sub">Spreadsheet chaos ends here. A full best-of-5 <b>Fearless Draft</b> board: every champion picked in an earlier game is locked out for the rest of the series — for both teams — while the room scores composition, flags win-condition clashes, and writes the macro plan (early / mid / late) your coach can read in 30 seconds before the next game.</p>
+<p>Game <select id="game"></select> <button id="auto">🤖 Auto-draft both sides</button> <button id="reset">↺ Reset series</button> <button id="export">⬇ Export coach sheet (.md)</button></p>
+<p class="sub">Click a champion to pick for the side on turn (Blue first, alternating). Champion names only — no Riot artwork or assets. GRID data is optional per the rules; the built-in pool is a labelled sample your staff can replace with GRID exports (CSV import in README).</p></header>
+<main>
+<section class="grid"><div class="card"><h2>🔵 Blue picks</h2><div id="blue"></div><p class="big" id="bluescore">—</p><div id="bluewhy" class="sub"></div></div>
+<div class="card"><h2>🔴 Red picks</h2><div id="red"></div><p class="big" id="redscore">—</p><div id="redwhy" class="sub"></div></div>
+<div class="card"><h2>🎯 Macro plan</h2><div id="macro">Draft at least 3 champions per side.</div></div></section>
+<section class="card"><h2>Champion pool <span class="sub">(struck through = fearless-locked from earlier games)</span></h2><div id="pool"></div></section>
+<section class="card"><h2>Series ledger</h2><div id="ledger"></div></section>
+<section class="card"><h2>Why coaches win with this</h2><ul>
+<li><b>Fearless enforcement is automatic</b> — the #1 spreadsheet error (re-picking a locked champion in game 4) is impossible.</li>
+<li><b>Composition scoring is explainable</b>: engage, peel, waveclear, scaling, damage mix — every point shows its reason.</li>
+<li><b>Macro plan is generated from the actual draft</b>, not a template: who spikes when, which objective to trade, where the win condition lives.</li>
+<li><b>30-second coach sheet</b> export for the booth — no laptop archaeology between games.</li></ul>
+<p class="sub">Built with JetBrains tools (WebStorm + Junie/Air workflow — see AI-WORKFLOW.md, also our Best AI-Powered Workflow Story entry). Not affiliated with Riot Games.</p></section>
+</main><script src="app.js"></script></body></html>
